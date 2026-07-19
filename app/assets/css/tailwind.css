@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Component classes mirroring the Angular app's `custom-button` / `custom-input`
+ * SCSS, rebuilt with Tailwind's @apply instead of Bootstrap.
+ */
+@layer components {
+  .custom-input {
+    @apply w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900
+      focus:border-themis-orange focus:outline-none focus:ring-1 focus:ring-themis-orange
+      disabled:cursor-not-allowed disabled:bg-gray-100;
+  }
+
+  .custom-input.is-invalid {
+    @apply border-red-500 ring-1 ring-red-500;
+  }
+
+  .label-text {
+    @apply mb-1 block text-sm font-semibold text-gray-700;
+  }
+
+  .invalid-feedback {
+    @apply mt-1 text-sm text-red-600;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold
+      transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  /* "card-bg-orange" in the Angular app */
+  .btn-orange {
+    @apply btn bg-themis-orange text-white hover:bg-themis-orange-dark focus:ring-themis-orange;
+  }
+
+  /* "card-bg-white" in the Angular app */
+  .btn-white {
+    @apply btn border border-gray-300 bg-white text-gray-800 hover:bg-gray-100 focus:ring-gray-300;
+  }
+}
